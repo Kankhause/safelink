@@ -1,0 +1,22 @@
+# 构建产物
+out/
+build/
+*.apk
+*.apk.idsig
+*.sha256
+
+# 本机工具链大文件（请按 toolchain/README.md 自备）
+toolchain/android.jar
+toolchain/d8.jar
+toolchain/build/
+toolchain/selftest/out/
+toolchain/selftest/*/build/
+
+# 签名密钥，绝不入库
+*.keystore
+*.jks
+
+# 编辑器/系统垃圾
+.idea/
+*.iml
+.DS_Store

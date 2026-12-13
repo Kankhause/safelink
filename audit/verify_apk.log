@@ -1,0 +1,177 @@
+== 0. 文件与摘要 ==
+[INFO] APK: /root/workspace/safelink/out/safelink.apk
+[INFO] sha256: c0c77e891eee3fc93904aeed32cfafdefec58e9cc41b38cd8079f0016a352ad8
+[INFO] size: 49629 bytes
+[PASS] .sha256 与 APK 摘要一致
+
+== 1. badging ==
+[PASS] 包名 com.dsh.safelink
+[PASS] minSdkVersion=24
+[PASS] targetSdkVersion=33
+[PASS] versionName=2.0.1
+[PASS] versionCode=14
+[PASS] launcher activity = MainActivity
+[PASS] 无 application-debuggable
+[PASS] 无 testOnly
+[INFO] 元数据 compileSdkVersion='34'（# aapt2 注入的编译平台版本，运行时行为由 targetSdk 决定）
+
+== 2. 权限 ==
+[PASS] 有且只有 INTERNET + ACCESS_NETWORK_STATE（共 2 条，均为普通权限）
+
+== 3. Manifest（编译后的二进制） ==
+[PASS] manifest 无 android:debuggable
+[PASS] allowBackup=false
+[INFO] usesCleartextTraffic=true（已知取舍，见审计报告 🟢 项）
+[PASS] 导出组件只有 1 个 activity（MainActivity/launcher）
+[PASS] 无 service / receiver / provider
+[PASS] 只有一个 activity
+
+== 4. 签名 ==
+[PASS] apksigner verify: 签名有效
+[PASS] APK Signature Scheme v2
+[PASS] APK Signature Scheme v3
+[INFO] 无 v1 签名（minSdk 24 不需要）
+[INFO] certificate DN: CN=SafeLink Debug, O=SafeLink, C=CN
+[INFO] certificate SHA-256 digest: de861e5abe5fbf880680ead0cc7a2d37481fc32fc8579befc9ea0b3942a29ca5
+[INFO] 自签名 debug 证书：仅适合侧载自用，不适合发布
+
+== 5. 对齐与 zip 条目 ==
+[PASS] zipalign -c -p 4 通过
+[INFO] zip 条目（7）:
+       AndroidManifest.xml
+       res/drawable/ic_launcher.xml
+       resources.arsc
+       classes.dex
+       META-INF/SAFELINK.SF
+       META-INF/SAFELINK.RSA
+       META-INF/MANIFEST.MF
+[PASS] zip 条目与预期完全一致（7 条，无夹带）
+[PASS] 无 native 库 / assets / 嵌套 APK
+[PASS] classes.dex 为 stored（未压缩）
+[PASS] zip 完整性检查通过
+
+== 6. dex 内容 ==
+[INFO] classes.dex sha256: 54410e84353de1845cde74cf7f93dd5e2f8a024c5621ddbc6bec5f6473b0a731
+[INFO] 应用类:
+       Lcom/dsh/safelink/MainActivity;
+       Lcom/dsh/safelink/R$drawable;
+       Lcom/dsh/safelink/R;
+[PASS] dex 无 addJavascriptInterface / @JavascriptInterface（无 JS 桥）
+[INFO] dex 含 setAllowFileAccess
+[INFO] dex 含 setAllowContentAccess
+[INFO] dex 含 setAllowFileAccessFromFileURLs
+[INFO] dex 含 setAllowUniversalAccessFromFileURLs
+[INFO] dex 含 setDomStorageEnabled
+[INFO] dex 含 setDatabaseEnabled
+[INFO] dex 含 setMixedContentMode
+[INFO] dex 含 setSafeBrowsingEnabled
+[INFO] dex 含 setSupportMultipleWindows
+[INFO] dex 含 setJavaScriptCanOpenWindowsAutomatically
+[INFO] dex 含 setMediaPlaybackRequiresUserGesture
+[INFO] dex 含 setAcceptCookie
+[INFO] dex 含 onPermissionRequest
+[INFO] dex 含 onGeolocationPermissionsShowPrompt
+[INFO] dex 含 onShowFileChooser
+[INFO] dex 含 setDownloadListener
+[INFO] dex 含 shouldOverrideUrlLoading
+[INFO] dex 含 onReceivedSslError
+[INFO] dex 含 clearSslPreferences
+[INFO] dex 含 clearFormData
+[INFO] dex 含 removeAllCookies
+[INFO] dex 含 deleteAllData
+[INFO] dex 含 wipeDisk
+[INFO] dex 含 onDestroy
+[INFO] dex 含 onStop
+[INFO] dex 含 onResume
+[INFO] dex 含 ensureWeb
+[INFO] dex 含 setImportantForAutofill
+[INFO] dex 含 clearHttpAuthUsernamePassword
+[INFO] dex 含 WebViewDatabase
+[INFO] dex 含 onReceiveValue
+[INFO] dex 含 shouldInterceptRequest
+[INFO] dex 含 isLocalTarget
+[INFO] dex 含 WebResourceResponse
+[INFO] dex 含 evaluateJavascript
+[INFO] dex 未含 addJavascriptInterface（安全审计关注项）
+[INFO] dex 含 onReceivedHttpAuthRequest（安全审计关注项）
+[INFO] dex 含 onReceivedClientCertRequest（安全审计关注项）
+[INFO] dex 未含 pauseTimers（安全审计关注项）
+[INFO] dex 未含 startActivity（安全审计关注项）
+
+== 6b. v1.1/v1.2 修复项落地检查（版本相关） ==
+[PASS] dex 含 onStop（离开/后台清理）
+[PASS] dex 含 ensureWeb（WebView 重建）
+[PASS] dex 含 setImportantForAutofill（关闭系统自动填充）
+[PASS] dex 含 clearHttpAuthUsernamePassword（清 HTTP 认证缓存）
+[PASS] dex 含 onReceiveValue（文件选择明确取消）
+[PASS] dex 含 回桌面、锁屏、全屏切走（v1.2 离开清空文案精确化）
+[PASS] dex 含 R-5 兜底提示文案
+[PASS] 欢迎页/能力行文案已改为「离开即清空」
+[PASS] 文案已移除「无剪贴板写入」
+[PASS] 能力行文案含「无文件权限」
+
+== 6c. v1.3 加固特性落地检查（版本相关） ==
+[PASS] dex 含 shouldInterceptRequest（子资源请求拦截）
+[PASS] dex 含 isLocalTarget（本机/局域网目标判定）
+[PASS] dex 含 WebResourceResponse（403 拦截响应）
+[PASS] dex 含 evaluateJavascript（STEALTH_JS 注入）
+[PASS] dex 含 RTCPeerConnection（关 WebRTC（注入脚本））
+[PASS] dex 含 navigator.clipboard（封 clipboard（注入脚本））
+[PASS] dex 含 home.arpa（局域网域名列表）
+[PASS] dex 含 仅 HTTPS：开（仅 HTTPS 开关 chip）
+[PASS] dex 含 默认仅 HTTPS（欢迎页仅 HTTPS 说明）
+[PASS] dex 含 已拦截本机/局域网（本机/局域网拦截提示）
+[PASS] dex 含 点下方「仅 HTTPS」可放行（明文 http 拦截提示（可放行））
+[INFO] 文案未含「WebRTC 已关」
+[INFO] dex 含 setFlags（FLAG_SECURE 为编译期常量，无法用字符串断言）
+
+== 6d. v1.4/v1.5 收尾加固落地检查（版本相关） ==
+[PASS] dex 含 VPN 已连接（VPN 状态指示（已连接））
+[PASS] dex 含 未检测到 VPN（VPN 状态指示（未检测到））
+[PASS] dex 含 getActiveNetwork（VPN 状态检测）
+[PASS] dex 含 hasTransport（VPN 传输类型判断）
+[PASS] dex 含 onReceivedHttpAuthRequest（HTTP 认证显式取消）
+[PASS] dex 含 onReceivedClientCertRequest（客户端证书显式取消）
+[PASS] dex 引用 StandardCharsets（403 响应失败关闭）
+[PASS] dex 含 已尽力关闭 WebRTC（WebRTC 文案已软化）
+[PASS] dex 含 直接写出的本机/局域网地址（局域网文案已软化）
+[PASS] 源码含 volatile httpsOnly
+[PASS] 源码含 volatile lastBlockAt
+[PASS] 源码含 blockedResponse 失败关闭注释/逻辑
+[INFO] v1.5 已加 ACCESS_NETWORK_STATE，VPN 指示可工作；注意 VPN transport=true 不等于公网 IP 已隐藏，系统级 HTTP 代理检测不到（见报告 VN-2 语义提示）
+
+== 6e. v1.8~v2.0 白屏修复 / 默认严格与确认式兜底落地检查（版本相关） ==
+[PASS] dex 含 存储：开（存储开关 chip（开））
+[PASS] dex 含 存储：关（存储开关 chip（关））
+[PASS] dex 含 临时存储默认关（欢迎页默认存储说明（默认严格关））
+[PASS] dex 含 showDebug（诊断条按需显示）
+[PASS] dex 含 enableStorageAndReload（白屏确认后开存储重试）
+[PASS] dex 含 askEnableStorage（白屏弹窗确认）
+[PASS] dex 含 开启并重试（确认弹窗按钮文案）
+[PASS] dex 含 pageGeneration（探针导航代次校验）
+[PASS] dex 含 等你确认是否临时开启存储（待确认提示文案）
+[PASS] dex 含 页面可能是空白（确认弹窗标题）
+[PASS] dex 含 已取消：保持严格模式（确认弹窗取消按钮与取消后提示）
+[PASS] dex 含 setDomStorageEnabled（DOM storage 可开关）
+[PASS] dex 含 探针（诊断探针）
+[PASS] 源码 tempStorage 默认 false（v1.9 默认严格）
+[PASS] wipe 含 clearDebug（离开清空诊断条）
+[PASS] probe 用 bodyLen<50 判白屏（v1.6 🟡-2 已修）
+[PASS] 源码含 storageSuspect 门控
+[PASS] 源码含 retriedWithStorage（本次链接只弹一次）
+[PASS] 源码已删除 autoStorageTried（v2.0 改为用户确认）
+[PASS] 源码含 lastLoadedUrl 记录（主框架 URL）
+[PASS] 探针用 view.postDelayed（1.5s）
+[INFO] v1.9.1 起过期探针由 pageGeneration + isHttpUrl 丢弃（审计 🟡-A 已关闭）
+[INFO] v2.0 起不再自动开存储：白屏疑似存储时弹窗确认，用户点「开启并重试」才开（审计 🟡-B 已改为用户确认，残余仅社工）
+[INFO] v2.0 默认 tempStorage=false；页面白屏且错误疑似存储时弹窗询问（askEnableStorage），用户点「开启并重试」才 enableStorageAndReload；之后 tempStorage=true 直到离开清空
+[PASS] recordDebug 已静默化（只 append 日志，无 setVisibility）
+
+== 7. 可复现性：APK vs 当前 app/ 源码 ==
+[PASS] 复现一致: AndroidManifest.xml
+[PASS] 复现一致: res/drawable/ic_launcher.xml
+[PASS] 复现一致: resources.arsc
+[PASS] 复现一致: classes.dex（APK 由当前源码构建，无隐藏代码）
+
+== 结论 ==
+PASS：所有静态验收检查通过（/root/workspace/safelink/out/safelink.apk）
