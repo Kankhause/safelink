@@ -1,5 +1,7 @@
 # 沙盒链接（SafeLink）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 把**不确定是否安全的链接**放进一个独立、零权限的小 App 里打开，避免危及手机上的其他数据。
 
 - 独立 App / 独立 UID，只申请 `INTERNET` 与 `ACCESS_NETWORK_STATE` 两条普通权限
@@ -72,4 +74,10 @@ docs/                使用说明与安全审计报告
 
 ## License
 
-MIT（如无异议，见 [LICENSE](LICENSE)）。
+**MIT + NO CLAUDE License（MITNC-1.0）**，见 [LICENSE](LICENSE)（SPDX：`LicenseRef-MITNC-1.0`）。
+
+- 对所有人保留 MIT 式自由权限（使用、复制、修改、分发、商用），**唯独排除 Anthropic, PBC** 及其关联方、代其行事人员、爬虫与训练/评估管线、产品及内部研究模型；并保留文本与数据挖掘权利（含 EU DSM Directive Art. 4(3)）。
+- 这是 **source-available** 许可，不是 OSI 开源许可（OSD §5 不允许针对特定组织设限），因此 GitHub 会显示为 Other / 自定义许可。
+- 协议来源：[the-shop/mitnc](https://github.com/the-shop/mitnc)。仅适用于本仓库中由版权人原创的代码与文档。
+- 历史说明：`v2.0.1` 及更早的提交/发布按 MIT 发布（MIT 不可撤回）；自本许可变更提交起，后续版本按 MITNC-1.0 发布。
+- 该许可的对抗性条款法律效力未经司法检验，本质上是社区立场声明；不构成法律意见。
